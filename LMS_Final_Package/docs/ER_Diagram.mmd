@@ -1,0 +1,68 @@
+erDiagram
+    MEMBERS ||--o{ LOANS : borrows
+    LIBRARIANS ||--o{ LOANS : processes
+    CATEGORIES ||--o{ BOOKS : classifies
+    BOOKS ||--o{ LOANS : appears_in
+    MEMBERS ||--o{ RESERVATIONS : places
+    BOOKS ||--o{ RESERVATIONS : receives
+    LOANS ||--o| FINES : may_generate
+    BOOKS ||--o{ BOOK_AUTHORS : has
+    AUTHORS ||--o{ BOOK_AUTHORS : writes
+
+    MEMBERS {
+      bigint member_id PK
+      varchar first_name
+      varchar last_name
+      varchar email UK
+      varchar member_status
+    }
+    LIBRARIANS {
+      bigint librarian_id PK
+      varchar first_name
+      varchar last_name
+      varchar email UK
+    }
+    CATEGORIES {
+      bigint category_id PK
+      varchar category_name UK
+    }
+    AUTHORS {
+      bigint author_id PK
+      varchar first_name
+      varchar last_name
+      varchar country
+    }
+    BOOKS {
+      bigint book_id PK
+      bigint category_id FK
+      varchar isbn UK
+      varchar title
+      integer total_copies
+      integer available_copies
+    }
+    BOOK_AUTHORS {
+      bigint book_id PK,FK
+      bigint author_id PK,FK
+    }
+    LOANS {
+      bigint loan_id PK
+      bigint book_id FK
+      bigint member_id FK
+      bigint librarian_id FK
+      date borrowed_at
+      date due_date
+      date returned_at
+      varchar loan_status
+    }
+    RESERVATIONS {
+      bigint reservation_id PK
+      bigint book_id FK
+      bigint member_id FK
+      varchar reservation_status
+    }
+    FINES {
+      bigint fine_id PK
+      bigint loan_id FK,UK
+      numeric amount
+      varchar fine_status
+    }
